@@ -28,6 +28,7 @@ public class Order<K,V extends Number> extends Product<K, V>{
 	}
 	public void setCount(int count) {
 		this.count = count;
+		total();
 	}
 	public int getTotal() {
 		return total;
