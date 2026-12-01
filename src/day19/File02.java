@@ -52,7 +52,7 @@ public class File02 {
 		for(int i=1;i<=10;i++) {
 			String data = i+". test data \n";
 			pw2.write(data);
-			pw2.println("이건 뭔데");
+			pw2.println("test");
 		}
 		pw2.close();
 		
