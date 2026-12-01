@@ -75,6 +75,7 @@ public class AccountController {
 				b= a+" 입금 "+m+"원";
 				c="잔액 "+tmp.getMoney();
 				wordExport2(tmp.getBank()+" ",tmp.getName(), b, c);
+				wordExport(tmp.getBank()+" ",tmp.getName(), b, c);
 			}
 		}
 	}
@@ -83,6 +84,7 @@ public class AccountController {
 		// 출금
 		String b="";
 		String c= "";
+		
 		System.out.println("출금할 계좌입력");
 		int a = sc.nextInt();
 		System.out.println("금액");
@@ -100,6 +102,7 @@ public class AccountController {
 				b= a+" 출금 "+m+"원";
 				c="잔액 "+tmp.getMoney();
 				wordExport2(tmp.getBank()+" ",tmp.getName(), b, c);
+				wordExport(tmp.getBank()+" ",tmp.getName(), b, c);
 				
 			}
 		}
@@ -113,12 +116,15 @@ public class AccountController {
 		 * */
 		String d="";
 		String c= "";
+		String e="";
+		String f="";
 		System.out.println("이름 입력");
 		String name= sc.next();
 		System.out.println("계좌 입력");
 		int a = sc.nextInt();
 		for (Customer tmp : list) {
 			if (tmp.getName().equals(name) &&a == tmp.getAccount()) {
+
 				System.out.println("받을 계좌 입력");
 				int b = sc.nextInt();
 				for (Customer t : list) {
@@ -131,9 +137,16 @@ public class AccountController {
 						}
 						tmp.setMoney(tmp.getMoney() - m);
 						t.setMoney(t.getMoney() + m);
-						d= a+" 송금 "+m+"원";
+						d= a+" "+t.getName()+" 송금 "+m+"원";
+						e= b+" "+tmp.getName()+" 입금 "+m+"원";
+						
 						c="잔액 "+tmp.getMoney();
+						f="잔액 "+t.getMoney();
+						
 						wordExport2(tmp.getBank()+" ",tmp.getName(), d, c);
+						wordExport(tmp.getBank()+" ",tmp.getName(), d, c);
+						wordExport(t.getBank()+" ", t.getName(), e, f);
+
 					}
 				}
 			}
@@ -142,9 +155,10 @@ public class AccountController {
 
 	public void accountInfo(Scanner sc) throws IOException {
 		// 계좌확인
-		wordImport();
+//		wordImport();
 		System.out.println("이름");
 		String name = sc.next();
+		
 		for (Customer tmp : list) {
 			if (tmp.getName().equals(name)) {
 				System.out.println(tmp);
@@ -154,7 +168,7 @@ public class AccountController {
 
 		}
 	}
-	
+
 	public void wordImport() throws IOException {
 		BufferedReader br = new BufferedReader(new FileReader("Account.txt"));
 		List<String[]>list2=new ArrayList<>();
@@ -165,29 +179,32 @@ public class AccountController {
 				break;
 			}
 			String bank = line.substring(0,line.indexOf(" ")).trim();
-			System.out.println(bank);
+
 			String name = line.substring(line.indexOf("=")+2, line.indexOf("계")).trim();
-			System.out.println(name);
+
 			String account = line.substring(line.indexOf("좌 =")+4, line.indexOf("잔")).trim();
-			System.out.println(account);
+
 			String money = line.substring(line.lastIndexOf("=")+2).trim();
-			System.out.println(money);
+
 			list2.add(new String[] {bank,name,account,money});
 		}
 
 		br.close();
 	}
 	
-	public void wordExport() throws IOException {
+	public void wordExport(String bank, String name,String d, String c) throws IOException {
 		// 이름으로 개별 저장이 좋을까? 한 파일에 전부 다 적는게 좋을까?
 		// 파일에 저장 할 내용
 		// 이름순 정렬 스트림? 은행별 정렬 스트림?
 		/* 이름, 계좌
 		 * 거래내역
 		 * */
-		wordImport();
-		BufferedWriter bw = new BufferedWriter(new FileWriter("Account.txt",true));
-		
+		BufferedWriter bw = new BufferedWriter(new FileWriter("D:\\AIWeb_261102_lsj\\java_workspace\\java_project"+name+"Account.txt",true));
+		bw.write(bank);
+		bw.write(name+"\n");
+		bw.write(d+" ");
+		bw.write(c+"\n");
+		bw.close();
 		
 //		for(int i=0; i<list.size();i++) {
 //			bw.write(list.get(i)+"\n");
