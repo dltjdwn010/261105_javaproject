@@ -1,5 +1,5 @@
 package bank;
-
+//0 " "	  "="  " "  "좌"+2 " " "고" +2  "원"
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -36,6 +36,7 @@ public class BankMain {
 				}
 		} catch (Exception e) {
 			// TODO: handle exception
+			e.printStackTrace();
 			System.out.println("what?!");
 			sc.nextLine();
 		}

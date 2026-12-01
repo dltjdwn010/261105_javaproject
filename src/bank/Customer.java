@@ -11,7 +11,7 @@ public class Customer {
 	public Customer() {}
 	@Override
 	public String toString() {
-		return bank + " 이름 = " + name + ", 계좌 =" + account + ", 잔고 = " + money;
+		return bank + " 이름 = " + name + " 계좌 = " + account + " 잔고 = " + money;
 	}
 	public Customer(String name, int account) {
 		this.name = name;

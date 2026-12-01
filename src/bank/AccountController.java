@@ -142,6 +142,7 @@ public class AccountController {
 
 	public void accountInfo(Scanner sc) throws IOException {
 		// 계좌확인
+		wordImport();
 		System.out.println("이름");
 		String name = sc.next();
 		for (Customer tmp : list) {
@@ -156,14 +157,24 @@ public class AccountController {
 	
 	public void wordImport() throws IOException {
 		BufferedReader br = new BufferedReader(new FileReader("Account.txt"));
+		List<String[]>list2=new ArrayList<>();
 		while(true) {
 			String line = br.readLine();
-			
-			
-			if(line==null) {
+
+			if(line==null||line.length()==1) {
 				break;
 			}
+			String bank = line.substring(0,line.indexOf(" ")).trim();
+			System.out.println(bank);
+			String name = line.substring(line.indexOf("=")+2, line.indexOf("계")).trim();
+			System.out.println(name);
+			String account = line.substring(line.indexOf("좌 =")+4, line.indexOf("잔")).trim();
+			System.out.println(account);
+			String money = line.substring(line.lastIndexOf("=")+2).trim();
+			System.out.println(money);
+			list2.add(new String[] {bank,name,account,money});
 		}
+
 		br.close();
 	}
 	
